@@ -19,3 +19,4 @@ video/_build/
 docs/ESPECIFICACAO.md
 *.tsbuildinfo
 reports/metrics/train_log.txt
+video/_build/
