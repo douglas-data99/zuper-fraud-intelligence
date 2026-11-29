@@ -107,4 +107,4 @@ networks:
   interna:
   proxy:
     external: true
-    name: ${PROXY_NETWORK:-proxy_compartilhado}
+    name: ${PROXY_NETWORK:?defina PROXY_NETWORK no .env da pasta (rede do proxy reverso na VPS)}

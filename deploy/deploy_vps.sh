@@ -8,6 +8,7 @@ VPS="${VPS:?defina VPS=usuario@host}"
 KEY="${KEY:?defina KEY=caminho da chave SSH}"
 CADDYFILE="${CADDYFILE:?defina CADDYFILE=caminho do Caddyfile na VPS}"
 CADDY="${CADDY:?defina CADDY=nome do contêiner do Caddy}"
+PROXY_NETWORK="${PROXY_NETWORK:?defina PROXY_NETWORK=rede Docker do proxy reverso}"
 DEST="/opt/zuper-fraud"
 cd "$(dirname "$0")/.."
 
@@ -18,6 +19,9 @@ echo "== enviando arquivos"
 tar czf - backend/Dockerfile backend/requirements.txt backend/app docker-compose.yml .env.vps \
   artifacts/model_bundle artifacts/mlflow data/serving secrets/gcp-fraud-pipeline.json \
   | ssh -i "$KEY" "$VPS" "mkdir -p $DEST && tar xzf - -C $DEST && chmod 600 $DEST/.env.vps $DEST/secrets/gcp-fraud-pipeline.json && chown -R 10001 $DEST/artifacts/mlflow || true"
+
+echo "== rede do proxy (lida pelo compose a partir do .env da pasta)"
+ssh -i "$KEY" "$VPS" "printf 'PROXY_NETWORK=%s\n' '$PROXY_NETWORK' > $DEST/.env"
 
 echo "== subindo contêineres (limites de memória no compose)"
 ssh -i "$KEY" "$VPS" "cd $DEST && docker compose up -d --build --remove-orphans && docker compose ps"
