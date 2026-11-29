@@ -32,7 +32,7 @@ Cada janela tem uma função só. O teste é lido depois que modelo, calibrador,
 
 ## 3. Modelos
 
-**Concorrentes:**
+**Modelos comparados:**
 - Dummy (prior);
 - Regressão Logística A e B: imputação com indicador e padronização, ajustadas só no treino, com `class_weight="balanced"`;
 - Random Forest B: 300 árvores, profundidade 14, `balanced_subsample`;
