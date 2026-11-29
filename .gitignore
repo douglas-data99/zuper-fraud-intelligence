@@ -16,6 +16,7 @@ node_modules/
 .vercel/
 video/_build/
 
+# especificação interna (não vai para o repositório público)
 docs/ESPECIFICACAO.md
 *.tsbuildinfo
 reports/metrics/train_log.txt
