@@ -2,6 +2,8 @@
 
 **Fonte:** Sparkov / *Credit Card Transactions Fraud Detection Dataset*, Kaggle `kartik2112/fraud-detection`, licença CC0-1.0. São transações de cartão **sintéticas**, geradas para os EUA. A moeda é o dólar (USD), e o fuso horário não é informado.
 
+**Datas deslocadas +5 anos para a demonstração.** O arquivo original vai de 2019 a 2020. A partir da Silver, toda data soma 1.827 dias (261 semanas exatas): 2019 vira 2024 e 2020 vira 2025, com a mesma hora e o mesmo dia da semana. Por isso as features, o modelo e as métricas são idênticos aos do arquivo original (conferido linha a linha em 27/11/2026). Por causa do ano bissexto, de março em diante a data cai um dia depois do "mesmo dia" (o último dia do teste, 31/12/2020, aparece como 01/01/2026). A Bronze guarda as datas originais, com o hash do arquivo do Kaggle.
+
 ## Camadas no BigQuery (`zuper-fraud-intelligence.fraud_intelligence`)
 
 | Tabela | Conteúdo | Partição / cluster |
@@ -10,7 +12,7 @@
 | `silver_transactions` | Sem dados pessoais. `card_key` = SHA-256 com sal secreto do número do cartão (16 hex). O prefixo artificial `fraud_` sai do nome da loja | mês / card_key |
 | `silver_profiles` | Coordenadas da casa arredondadas a 2 casas (~1 km), para a distância | card_key |
 | `gold_training_features` | 20 features point-in-time + split + rótulo | mês / card_key |
-| `gold_customer_snapshot` | Estado de cada cartão no corte (21/06/2020 12:14): histórico, lojas vistas e últimos 30 dias | card_key |
+| `gold_customer_snapshot` | Estado de cada cartão no corte (22/06/2025 12:14): histórico, lojas vistas e últimos 30 dias | card_key |
 | `gold_merchant_snapshot` | Cartões distintos por loja (D-30 a D-1 do corte) | — |
 | `gold_predictions`, `gold_decisions` | Gravadas pelo worker: score bruto e calibrado, challenger, versões, motivos, latência | dia |
 | `gold_fraud_labels`, `gold_monitoring` | Estrutura para rótulos confirmados e métricas por janela | dia |

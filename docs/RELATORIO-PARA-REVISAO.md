@@ -55,7 +55,7 @@
 - **Consequência:** a especificação diz "nada deve depender do PC ligado". O serviço não depende, porque o bundle foi para a VPS. O retreino, sim, depende hoje de uma máquina maior.
 
 **Desvio 2: GCP.**
-- O Douglas definiu que a conta Google da Zuper é `conta Google da Zuper`.
+- O Douglas definiu qual conta Google da Zuper é dona do projeto no GCP.
 - Criei o projeto exclusivo `zuper-fraud-intelligence` e uma conta de serviço com os papéis `bigquery.jobUser`, `bigquery.dataEditor` e `bigquery.readSessionUser`.
 - **A chave da conta de serviço foi criada pelo próprio Douglas,** porque o classificador de segurança me bloqueou essa ação.
 
@@ -172,11 +172,11 @@
 
 | Janela | Período | Uso |
 |---|---|---|
-| warmup | 2019-01 | só histórico |
-| train | 2019-02 a 12 | treino |
-| tuning | 2020-01 a 02 | early stopping e Optuna |
-| calibration | 2020-03 a 04 | calibrador |
-| policy | 2020-05 até 21/06 | cortes |
+| warmup | jan/2024 | só histórico |
+| train | fev a dez/2024 | treino |
+| tuning | jan a fev/2025 | early stopping e Optuna |
+| calibration | mar a abr/2025 | calibrador |
+| policy | 02/05 a 22/06/2025 | cortes |
 | test | arquivo original | avaliação final |
 
    O código verifica que não há sobreposição e que as duas classes aparecem em toda janela.
@@ -326,7 +326,7 @@ Comandos `make`: ingest, features, snapshot, train, mlflow, test, up, load e dem
 
 ## 14. Dúvidas e pedidos de revisão ao ChatGPT
 
-1. **Leituras do teste:** ler o teste 3 vezes (1 ensaio, 1 final, 1 por bug) compromete a avaliação? Ou o registro em `leituras_do_teste.json` resolve? Vale manter um holdout extra, como dezembro de 2020?
+1. **Leituras do teste:** ler o teste 3 vezes (1 ensaio, 1 final, 1 por bug) compromete a avaliação? Ou o registro em `leituras_do_teste.json` resolve? Vale manter um holdout extra, como dezembro de 2025?
 2. **Atalhos da Sparkov:** o C1/C2 mostram forte dependência de valor e rajada. Para a entrevista, é melhor apresentar o Champion completo como "teto" ou dar mais destaque a um modelo "sem atalhos"?
 3. **Custo das premissas:** os valores em USD (0,30 / 1 / 8 / 10, eficácia de 70% e 95%) parecem razoáveis como cenário? Sugere outra forma de apresentar (faixas, em vez de pontos)?
 4. **Autenticação × histórico:** a transação autenticada deve entrar no histórico antes da confirmação do cliente?

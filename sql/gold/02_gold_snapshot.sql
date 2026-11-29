@@ -1,10 +1,10 @@
 -- GOLD: snapshot do estado de cada cartão e de cada merchant no instante de corte do treino
--- (fim do arquivo de treino original, 2020-06-21 12:14:00). É o "presente" do simulador:
+-- (fim do arquivo de treino original, 2025-06-22 12:14:00). É o "presente" do simulador:
 -- o Redis nasce deste snapshot e o replay do período de teste avança o relógio a partir daqui.
 CREATE OR REPLACE TABLE `{P}.{D}.gold_customer_snapshot`
 CLUSTER BY card_key
 AS
-WITH corte AS (SELECT TIMESTAMP('2020-06-21 12:14:00') AS ts),
+WITH corte AS (SELECT TIMESTAMP('2025-06-22 12:14:00') AS ts),
 hist AS (
   SELECT t.* FROM `{P}.{D}.silver_transactions` t, corte WHERE t.event_ts < corte.ts
 )
@@ -30,9 +30,9 @@ CREATE OR REPLACE TABLE `{P}.{D}.gold_merchant_snapshot` AS
 SELECT
   merchant,
   APPROX_TOP_COUNT(category, 1)[OFFSET(0)].value                                 AS categoria,  -- 7 merchants têm 2 categorias na base: usa a mais frequente
-  COUNT(DISTINCT IF(event_date BETWEEN DATE '2020-05-22' AND DATE '2020-06-20', card_key, NULL)) AS merchant_distinct_cards_30d
+  COUNT(DISTINCT IF(event_date BETWEEN DATE '2025-05-23' AND DATE '2025-06-21', card_key, NULL)) AS merchant_distinct_cards_30d
 FROM `{P}.{D}.silver_transactions`
-WHERE event_ts < TIMESTAMP('2020-06-21 12:14:00')
+WHERE event_ts < TIMESTAMP('2025-06-22 12:14:00')
 GROUP BY merchant;
 
 -- tabelas operacionais (preenchidas pelo worker a partir do Redis Streams)

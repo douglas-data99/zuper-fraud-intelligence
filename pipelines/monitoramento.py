@@ -1,6 +1,6 @@
 """Monitoramento pós-implantação: o modelo congelado diante de casos novos, mês a mês e semana a semana.
 
-Ideia: modelo, calibrador e cortes foram salvos ANTES do período de teste (21/06 a 31/12/2020). Para o modelo,
+Ideia: modelo, calibrador e cortes foram salvos ANTES do período de teste (22/06/2025 a 01/01/2026). Para o modelo,
 esses meses são exatamente "produção": casos que ele nunca viu. Este script reapresenta o teste em ordem
 cronológica e mede, por período, se ele continua acertando como acertava na validação.
 
@@ -107,7 +107,12 @@ def por_periodo(chave: pd.Series, rotulo) -> list[dict]:
 
 
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
-mensal = por_periodo(teste.event_ts.dt.tz_localize(None).dt.to_period("M"), lambda k: f"{MESES[k.month - 1]}/{str(k.year)[2:]}")
+mes = teste.event_ts.dt.tz_localize(None).dt.to_period("M")
+# As datas da base foram deslocadas +1827 dias (mesmo dia da semana). Com o bissexto, o antigo 31/12 cai em 01/01:
+# um "mês" de 1 dia no fim não tem fraude nem leitura útil, então fica junto do mês anterior (o "fim" do período mostra a data real).
+if mes.nunique() > 1 and teste.loc[mes == mes.max(), "event_ts"].dt.normalize().nunique() <= 2:
+    mes = mes.where(mes != mes.max(), mes.max() - 1)
+mensal = por_periodo(mes, lambda k: f"{MESES[k.month - 1]}/{str(k.year)[2:]}")
 semanal = por_periodo(teste.event_ts.dt.tz_localize(None).dt.to_period("W-SUN"), lambda k: k.start_time.strftime("%Y-%m-%d"))
 
 # conferência: a soma dos períodos tem de bater com a política congelada medida no treino (resultados.json)
@@ -126,13 +131,13 @@ saida = {
     "cortes": {"t_auth": modelo.politica.t_auth, "t_review": modelo.politica.t_review},
     "maturacao_dias": MATURACAO_DIAS, "limite_rotulo_maduro": limite_maduro.strftime("%Y-%m-%d"),
     "regras_alarme": REGRAS,
-    "referencia": {"janela": "policy (validação, 01/05 a 21/06/2020)", **referencia},
+    "referencia": {"janela": "policy (validação, 02/05 a 22/06/2025)", **referencia},
     "total_teste": total, "mensal": mensal, "semanal": semanal,
     "conferencia": "contagens por ação, fraudes e benefício batem com resultados.json (politica_teste)",
 }
 (MET / "monitoramento.json").write_text(json.dumps(saida, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
 print("referência:", {k: referencia[k] for k in ("recall", "precisao_alerta", "taxa_alerta", "AP")})
 for m in mensal:
-    print(m["periodo"], m["n"], "recall", round(m["recall"], 4), "prec", round(m["precisao_alerta"], 4), "AP", round(m["AP"], 4),
+    print(m["periodo"], m["n"], "recall", m["recall"] and round(m["recall"], 4), "prec", m["precisao_alerta"] and round(m["precisao_alerta"], 4), "AP", m["AP"] and round(m["AP"], 4),
           "psi_score", m["psi"]["score"] and round(m["psi"]["score"], 3), "maduro", m["rotulo_maduro"], m["alarmes"])
 print("semanas com alarme:", sum(bool(s["alarmes"]) for s in semanal), "de", len(semanal))

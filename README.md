@@ -32,7 +32,7 @@ Fraude não se resolve maximizando acurácia. Aprovar tudo e "acertar" 99,6% das
 - **o modelo estima o risco**;
 - **o motor de decisão escolhe a ação** pelo custo esperado: custo da verificação ou da análise, atrito com o cliente legítimo e perda da fraude que passa.
 
-**Resultado no período de teste** (555.719 transações, de 21/06 a 31/12/2020, com a política congelada antes do teste):
+**Resultado no período de teste** (555.719 transações, de 22/06/2025 a 01/01/2026, com a política congelada antes do teste):
 
 | | |
 |---|---|
@@ -81,7 +81,7 @@ O caminho síncrono **não consulta o BigQuery**: perfil no Redis, modelo em mem
 ## Dados
 
 Base Sparkov (Kaggle `kartik2112/fraud-detection`, licença CC0):
-- **1.852.394** transações de cartão, de 2019-01 a 2020-12;
+- **1.852.394** transações de cartão, de jan/2024 a dez/2025 (datas da base deslocadas +5 anos, ver o dicionário de dados);
 - 999 cartões e 693 lojas;
 - 0,52% de fraude, em USD.
 
@@ -91,12 +91,12 @@ Na ingestão, o SHA-256 dos arquivos é conferido. Nome, endereço, data de nasc
 
 | Janela | Período | Função |
 |---|---|---|
-| warmup | 2019-01 | só forma histórico |
-| train | 2019-02 a 2019-12 | ajuste |
-| tuning | 2020-01 a 02 | early stopping, Optuna (25 trials) e escolha do Champion |
-| calibration | 2020-03 a 04 | calibrador |
-| policy | 2020-05 até 21/06 | cortes de decisão |
-| **test** | 21/06 a 31/12/2020 | **avaliação final** (arquivo de teste original) |
+| warmup | jan/2024 | só forma histórico |
+| train | fev a dez/2024 | ajuste |
+| tuning | jan a fev/2025 | early stopping, Optuna (25 trials) e escolha do Champion |
+| calibration | mar a abr/2025 | calibrador |
+| policy | 02/05 a 22/06/2025 | cortes de decisão |
+| **test** | 22/06/2025 a 01/01/2026 | **avaliação final** (arquivo de teste original) |
 
 | Modelo (teste) | AP | ROC-AUC | Recall a 0,5% FPR | Recall a 1% FPR |
 |---|---:|---:|---:|---:|

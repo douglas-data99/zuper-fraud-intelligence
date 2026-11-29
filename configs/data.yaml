@@ -15,9 +15,9 @@ source:
 pseudonymization:
   salt_env: CARD_SALT               # sal do hash do cartão; definido no .env, fora do git
 splits:                             # limites em horário do evento (inclusivo no início, exclusivo no fim)
-  warmup:      ["2019-01-01", "2019-02-01"]   # só forma histórico; não entra no treino
-  train:       ["2019-02-01", "2020-01-01"]
-  tuning:      ["2020-01-01", "2020-03-01"]   # early stopping e escolha de modelo
-  calibration: ["2020-03-01", "2020-05-01"]   # calibrador
-  policy:      ["2020-05-01", "2020-06-21 12:14:00"]  # cortes de decisão por custo
-  test:        ["2020-06-21 12:14:00", "2021-01-01"]  # arquivo de teste original, intocado até o fim
+  warmup:      ["2024-01-02", "2024-02-02"]   # só forma histórico; não entra no treino
+  train:       ["2024-02-02", "2025-01-01"]
+  tuning:      ["2025-01-01", "2025-03-02"]   # early stopping e escolha de modelo
+  calibration: ["2025-03-02", "2025-05-02"]   # calibrador
+  policy:      ["2025-05-02", "2025-06-22 12:14:00"]  # cortes de decisão por custo
+  test:        ["2025-06-22 12:14:00", "2026-01-02"]  # arquivo de teste original, intocado até o fim

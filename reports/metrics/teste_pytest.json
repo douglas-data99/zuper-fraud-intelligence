@@ -1,9 +1,9 @@
 {
-  "data": "2026-11-26 13:36:01",
+  "data": "2026-11-27 13:10:27",
   "python": "3.11.9",
   "comando": "-m pytest tests -v -p no:cacheprovider --junitxml=C:\\Users\\Douglas\\Documents\\SITES\\projetos-dados\\zuper-fraud-intelligence\\reports\\test_results\\junit.xml",
   "exit_code": 0,
-  "duracao_s": 82.2,
+  "duracao_s": 81.1,
   "passaram": 41,
   "falharam": 0,
   "pulados": 0,
@@ -11,82 +11,82 @@
     {
       "nome": "test_api_stream::test_health",
       "resultado": "passou",
-      "segundos": 4.428
+      "segundos": 5.245
     },
     {
       "nome": "test_api_stream::test_score_valido_sem_escrita",
       "resultado": "passou",
-      "segundos": 0.112
+      "segundos": 0.091
     },
     {
       "nome": "test_api_stream::test_entrada_invalida_422[ruim0]",
       "resultado": "passou",
-      "segundos": 0.01
+      "segundos": 0.011
     },
     {
       "nome": "test_api_stream::test_entrada_invalida_422[ruim1]",
       "resultado": "passou",
-      "segundos": 0.009
+      "segundos": 0.01
     },
     {
       "nome": "test_api_stream::test_entrada_invalida_422[ruim2]",
       "resultado": "passou",
-      "segundos": 0.008
+      "segundos": 0.012
     },
     {
       "nome": "test_api_stream::test_entrada_invalida_422[ruim3]",
       "resultado": "passou",
-      "segundos": 0.008
+      "segundos": 0.01
     },
     {
       "nome": "test_api_stream::test_entrada_invalida_422[ruim4]",
       "resultado": "passou",
-      "segundos": 0.01
+      "segundos": 0.011
     },
     {
       "nome": "test_api_stream::test_cartao_desconhecido_404_e_loja_desconhecida_422",
       "resultado": "passou",
-      "segundos": 0.023
+      "segundos": 0.024
     },
     {
       "nome": "test_api_stream::test_transacao_exige_id_e_e_idempotente",
       "resultado": "passou",
-      "segundos": 0.134
+      "segundos": 0.138
     },
     {
       "nome": "test_api_stream::test_stream_worker_ack_e_atualizacao_do_perfil",
       "resultado": "passou",
-      "segundos": 0.663
+      "segundos": 0.695
     },
     {
       "nome": "test_api_stream::test_recuperacao_apos_falha_do_worker",
       "resultado": "passou",
-      "segundos": 0.206
+      "segundos": 0.303
     },
     {
       "nome": "test_api_stream::test_falha_de_dependencia_e_explicita",
       "resultado": "passou",
-      "segundos": 4.024
+      "segundos": 4.014
     },
     {
       "nome": "test_api_stream::test_endpoints_protegidos",
       "resultado": "passou",
-      "segundos": 0.017
+      "segundos": 0.015
     },
     {
       "nome": "test_api_stream::test_psi_detecta_perturbacao_controlada",
       "resultado": "passou",
-      "segundos": 0.005
+      "segundos": 0.004
     },
     {
       "nome": "test_api_stream::test_recall_nao_publicado_antes_da_maturacao",
       "resultado": "passou",
-      "segundos": 0.022
+      "segundos": 0.018
     },
     {
       "nome": "test_api_stream::test_rate_limit_nao_confia_no_ip_forjado",
       "resultado": "passou",
-      "segundos": 0.042
+      "segundos": 0.051
     },
     {
       "nome": "test_api_stream::test_campo_extra_rejeitado",
@@ -96,47 +96,47 @@
     {
       "nome": "test_api_stream::test_mensagem_envenenada_vai_para_dlq",
       "resultado": "passou",
-      "segundos": 0.01
+      "segundos": 0.011
     },
     {
       "nome": "test_api_stream::test_marcador_de_aplicacao_e_atomico",
       "resultado": "passou",
-      "segundos": 0.009
+      "segundos": 0.01
     },
     {
       "nome": "test_api_stream::test_redis_fora_do_ar_da_503_em_todo_endpoint",
       "resultado": "passou",
-      "segundos": 16.104
+      "segundos": 16.095
     },
     {
       "nome": "test_dados_modelo::test_split_temporal_sem_sobreposicao",
       "resultado": "passou",
-      "segundos": 2.162
+      "segundos": 1.8
     },
     {
       "nome": "test_dados_modelo::test_paridade_offline_online",
       "resultado": "passou",
-      "segundos": 3.229
+      "segundos": 2.564
     },
     {
       "nome": "test_dados_modelo::test_bundle_round_trip_reproduz_metrica",
       "resultado": "passou",
-      "segundos": 29.313
+      "segundos": 29.86
     },
     {
       "nome": "test_dados_modelo::test_calibrador_valido_e_monotono",
       "resultado": "passou",
-      "segundos": 0.814
+      "segundos": 0.809
     },
     {
       "nome": "test_dados_modelo::test_shadow_nunca_muda_a_decisao",
       "resultado": "passou",
-      "segundos": 12.111
+      "segundos": 12.707
     },
     {
       "nome": "test_dados_modelo::test_contribuicoes_somam_o_log_odds",
       "resultado": "passou",
-      "segundos": 1.933
+      "segundos": 2.052
     },
     {
       "nome": "test_decisao_custos::test_bordas_exatas",
@@ -156,12 +156,12 @@
     {
       "nome": "test_decisao_custos::test_otimizador_igual_forca_bruta",
       "resultado": "passou",
-      "segundos": 0.026
+      "segundos": 0.022
     },
     {
       "nome": "test_decisao_custos::test_capacidade_de_investigacao_respeitada",
       "resultado": "passou",
-      "segundos": 0.004
+      "segundos": 0.002
     },
     {
       "nome": "test_decisao_custos::test_resumo_sem_dupla_contagem",
@@ -171,7 +171,7 @@
     {
       "nome": "test_decisao_custos::test_grade_enxerga_a_cauda",
       "resultado": "passou",
-      "segundos": 0.017
+      "segundos": 0.015
     },
     {
       "nome": "test_features::test_cold_start_explicito",
@@ -196,7 +196,7 @@
     {
       "nome": "test_features::test_rotulo_nunca_e_feature",
       "resultado": "passou",
-      "segundos": 0.001
+      "segundos": 0.0
     },
     {
       "nome": "test_seguranca::test_gitignore_protege_segredos_e_dados",
@@ -206,7 +206,7 @@
     {
       "nome": "test_seguranca::test_nenhum_segredo_em_arquivo_versionavel",
       "resultado": "passou",
-      "segundos": 0.195
+      "segundos": 0.543
     },
     {
       "nome": "test_seguranca::test_nenhum_dado_pessoal_na_interface",

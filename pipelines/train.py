@@ -427,7 +427,7 @@ def main():
     peso_leg = len(leg) / len(amostra_leg)
     linhas = pd.concat([pol_df[pol_df.label == 1].assign(w=1.0), amostra_leg.assign(w=peso_leg)])
     (MET / "politica_amostra.json").write_text(json.dumps({
-        "janela": "policy (validação, 2020-05-01 a 2020-06-21)", "n_real": int(len(pol_df)), "peso_legitimas": peso_leg,
+        "janela": "policy (validação, 2025-05-02 a 2025-06-22)", "n_real": int(len(pol_df)), "peso_legitimas": peso_leg,
         "s": linhas.score.round(6).tolist(), "y": linhas.label.astype(int).tolist(), "v": linhas.amount_usd.round(2).tolist(),
         "w": linhas.w.round(4).tolist(), "politica_congelada": {"t_auth": politica.t_auth, "t_review": politica.t_review},
         "premissas": POL["acoes"]}), encoding="utf-8")

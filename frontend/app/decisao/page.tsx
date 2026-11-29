@@ -94,7 +94,7 @@ export default function Decisao() {
     <>
       <Cabecalho eyebrow="Negócio, política de risco" titulo="Motor de decisão">
         <p>O modelo estima o risco; o motor decide a ação. Mova os cortes e as premissas e veja como perda com fraude, custo de análise e atrito com clientes bons se compensam. Mudar o corte não muda o modelo: muda só a operação.</p>
-        <div className="meta"><span className="selo premissa">validação 3 (policy)</span><span>{fmt.num(d.n_real)} transações de 01/05 a 21/06/2020, onde os cortes foram escolhidos</span><span>os números oficiais (teste) ficam no Centro de operações e no bloco do fim desta página</span></div>
+        <div className="meta"><span className="selo premissa">validação 3 (policy)</span><span>{fmt.num(d.n_real)} transações de 02/05 a 22/06/2025, onde os cortes foram escolhidos</span><span>os números oficiais (teste) ficam no Centro de operações e no bloco do fim desta página</span></div>
       </Cabecalho>
 
       <div className={e.bancada}>
@@ -126,7 +126,7 @@ export default function Decisao() {
         <div className={e.resultado}>
           <section className={e.manchete}>
             <div>
-              <div className={e.rot}>Benefício líquido contra aprovar tudo, na validação 3 (01/05 a 21/06/2020)</div>
+              <div className={e.rot}>Benefício líquido contra aprovar tudo, na validação 3 (02/05 a 22/06/2025)</div>
               <div className={`cifra xl ${beneficio >= 0 ? "protecao" : "risco"}`}>{fmt.usd(beneficio)}</div>
               <div className="legenda">
                 {congelada ? "Política congelada com as premissas atuais." :
@@ -197,7 +197,7 @@ export default function Decisao() {
           <div className={e.congeladoCab}>
             <div>
               <h2>Política congelada aplicada ao teste</h2>
-              <p>Registro do resultado oficial: cortes escolhidos antes do teste, aplicados a {fmt.num(res.politica_teste.n)} transações de 21/06 a 31/12/2020. Somente leitura.</p>
+              <p>Registro do resultado oficial: cortes escolhidos antes do teste, aplicados a {fmt.num(res.politica_teste.n)} transações de 22/06/2025 a 01/01/2026. Somente leitura.</p>
             </div>
             <span className="selo teste">teste histórico</span>
           </div>

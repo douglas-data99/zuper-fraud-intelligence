@@ -23,3 +23,4 @@ video/_build/
 
 # registros com detalhes de infraestrutura (só local)
 docs/privado/
+video/v2/_build/

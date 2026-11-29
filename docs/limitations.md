@@ -6,7 +6,7 @@
    - há cartões criados só para fraude, que ficam ativos 1 ou 2 dias.
 
    Sem as features de valor, a AP cai de 0,958 para 0,538. As métricas são um **teto otimista** e não se transferem para um banco real.
-2. **Cliente novo (cold start).** Não há como avaliar. Depois de 2019, todo cartão com histórico curto é um cartão só de fraude, criado pelo gerador. Na demo, um cartão de histórico curto tende a cair em investigação, e isso é artefato, não mérito.
+2. **Cliente novo (cold start).** Não há como avaliar. Depois do primeiro ano da base, todo cartão com histórico curto é um cartão só de fraude, criado pelo gerador. Na demo, um cartão de histórico curto tende a cair em investigação, e isso é artefato, não mérito.
 3. **Custos hipotéticos.** Custo de verificação, custo de análise, atrito e eficácia são premissas (USD). O "benefício líquido" é simulado e quer dizer valor **potencialmente** evitado, não dinheiro recuperado.
 4. **Faltam variáveis importantes na vida real:**
    - dispositivo, IP, destinatário, saldo, Pix e canal;

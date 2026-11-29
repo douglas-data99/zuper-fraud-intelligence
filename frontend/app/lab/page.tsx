@@ -84,7 +84,7 @@ export default function Lab() {
                 <td>{ONDE[k]}</td></tr>
             ))}</tbody></table></div>
           <p className="nota">Quando o site fala em <b>janela de validação</b> sem dizer qual, é a Validação 3 (policy), onde os cortes são escolhidos e onde o Motor de decisão deixa você testar outros cortes. Os números oficiais ficam sempre no teste final.</p>
-          <p className="nota">Janeiro de 2019 só aquece o histórico. Features point-in-time: toda janela de comportamento termina 1 segundo antes da transação, conferido por revisão independente e pelo teste de paridade entre offline e online.</p>
+          <p className="nota">Janeiro de 2024 só aquece o histórico. Features point-in-time: toda janela de comportamento termina 1 segundo antes da transação, conferido por revisão independente e pelo teste de paridade entre offline e online.</p>
         </div>
       </section>
 

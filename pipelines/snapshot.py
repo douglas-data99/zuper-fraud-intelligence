@@ -39,7 +39,7 @@ def main():
 
     sql = """SELECT tx_id, card_key, ts_sec, event_ts, merchant, category, CAST(amount_usd AS FLOAT64) AS amount_usd,
                     merch_lat, merch_long, is_fraud
-             FROM `{P}.{D}.silver_transactions` WHERE event_ts >= TIMESTAMP('2020-06-21 12:14:00') ORDER BY ts_sec, tx_id"""
+             FROM `{P}.{D}.silver_transactions` WHERE event_ts >= TIMESTAMP('2025-06-22 12:14:00') ORDER BY ts_sec, tx_id"""
     replay = bq.executar(sql, "replay_export").to_dataframe(create_bqstorage_client=True)
     replay.to_parquet(destino / "replay.parquet", index=False)
     print(f"perfis={len(saida)} merchants={len(m)} replay={len(replay)}")

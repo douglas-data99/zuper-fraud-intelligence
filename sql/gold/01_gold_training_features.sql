@@ -62,11 +62,11 @@ SELECT
   IFNULL(m.merchant_distinct_cards_30d, 0)                          AS merchant_distinct_cards_30d,
   j.profile_history_count,
   CASE
-    WHEN j.event_ts <  TIMESTAMP('2019-02-01')          THEN 'warmup'
-    WHEN j.event_ts <  TIMESTAMP('2020-01-01')          THEN 'train'
-    WHEN j.event_ts <  TIMESTAMP('2020-03-01')          THEN 'tuning'
-    WHEN j.event_ts <  TIMESTAMP('2020-05-01')          THEN 'calibration'
-    WHEN j.event_ts <  TIMESTAMP('2020-06-21 12:14:00') THEN 'policy'
+    WHEN j.event_ts <  TIMESTAMP('2024-02-02')          THEN 'warmup'
+    WHEN j.event_ts <  TIMESTAMP('2025-01-01')          THEN 'train'
+    WHEN j.event_ts <  TIMESTAMP('2025-03-02')          THEN 'tuning'
+    WHEN j.event_ts <  TIMESTAMP('2025-05-02')          THEN 'calibration'
+    WHEN j.event_ts <  TIMESTAMP('2025-06-22 12:14:00') THEN 'policy'
     ELSE 'test'
   END                                                               AS split,
   j.is_fraud                                                        AS label,

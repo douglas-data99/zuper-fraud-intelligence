@@ -96,7 +96,7 @@ Registro contínuo de etapas, decisões, dúvidas e dificuldades. Ele serve de b
 - **pytest:** 35 passaram, 0 falharam (evidência em `reports/test_results/`).
 
 ### INCIDENTE na VPS (26/11/2026, ~08:55): a API resolveu o Redis de outro serviço
-- **Causa:** a API está em duas redes, a interna do projeto e a `proxy_compartilhado` do Caddy, que é a mesma de outro serviço. Na rede do Caddy já existe um host chamado `redis` (Redis de outro serviço). Com `REDIS_URL=redis://redis:6379/0`, a API resolveu o Redis de outro serviço em vez do nosso.
+- **Causa:** a API está em duas redes, a interna do projeto e a rede do proxy reverso, que é compartilhada com outro serviço. Nessa rede já existe um host chamado `redis`, de outro serviço. Com `REDIS_URL=redis://redis:6379/0`, a API resolveu o Redis errado em vez do nosso.
 - **O que pode ter sido escrito lá:**
   - só a chave `fraud:replay:comando`, gravada 2 vezes pelo `POST /admin/replay`, com o valor `{"acao": "iniciar", "eps": 15.0, "deriva_valor": 1.0}`, sem TTL;
   - leituras de `/architecture/status` e `/health` (não escrevem);
@@ -176,3 +176,10 @@ Registro contínuo de etapas, decisões, dúvidas e dificuldades. Ele serve de b
   - números e legenda desalinhados no Motor de decisão;
   - indicadores do Monitoramento desalinhados.
 - **Bug real achado pelo teste automatizado:** o relógio da apresentação calculava o intervalo depois de atualizar a referência, e cada etapa durava cerca de 6 s em vez de 3. Corrigido e reverificado. Verificação final: 50/50 checagens e 41/41 testes.
+
+## 27/11/2026: datas da base deslocadas +5 anos
+
+- **Pedido do Douglas:** a base não pode parecer antiga. A Silver passou a somar 1.827 dias (261 semanas) a toda data: 2019 virou 2024 e 2020 virou 2025, com a mesma hora e o mesmo dia da semana. A Bronze mantém as datas originais e o hash do Kaggle.
+- **Sem retreino:** o modelo usa hora e dia da semana, não o ano. A Gold refeita no BigQuery saiu idêntica à anterior em todas as 1.852.394 linhas e colunas, menos a data, que andou exatos 1.827 dias. O snapshot (983 perfis, 693 lojas, 555.719 eventos de replay) também bate.
+- **Atualizados:** splits em `configs/data.yaml` e nos SQLs; datas em `resultados.json`, `politica_amostra.json`, `serie_diaria_teste.json` e no `feature_schema.json` do bundle (`tools/deslocar_datas.py`); `monitoramento.json` refeito pelo `monitoramento.py`.
+- **Efeito do bissexto:** de março em diante a data cai um dia depois do "mesmo dia". O antigo 31/12/2020 virou 01/01/2026 e ficaria sozinho num mês "jan/26", então o `monitoramento.py` junta esse dia a dezembro. Os meses do monitoramento mudaram um pouco (cada mês começa um dia depois); os totais do teste não mudaram.
