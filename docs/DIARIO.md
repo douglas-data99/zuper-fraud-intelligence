@@ -9,6 +9,7 @@ Registro contínuo de etapas, decisões, dúvidas e dificuldades. Ele serve de b
   - repositórios públicos `douglas-data99/zuper-fraud-intelligence` e o estudo BAF (`deteccao-fraude-abertura-de-contas`);
   - portfólio no ar em `zuperdata.com.br/douglas-portifolio`, com os dois projetos de fraude cadastrados.
 - **Vídeo:** para o próprio Douglas entender o projeto inteiro (não é para a entrevista). Robusto, no estilo dos vídeos das redes: prints estratégicos e motion. Voz clonada "Douglas profissional" (ElevenLabs). Pode ser hospedado no Git.
+- **Execução:** sequencial, de A a Z. Cada etapa é validada por um agente revisor antes de seguir. O foco é comercial e analítico, com peso igual em negócio, engenharia e produto.
 - **Custo:**
   - BigQuery limitado a R$ 50 no projeto `zuper-fraud-intelligence`, com cota de 20 GiB/dia;
   - o modelo **não** roda no BigQuery;

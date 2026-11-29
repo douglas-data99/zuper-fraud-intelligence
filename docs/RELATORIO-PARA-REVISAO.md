@@ -332,4 +332,5 @@ Comandos `make`: ingest, features, snapshot, train, mlflow, test, up, load e dem
 4. **Autenticação × histórico:** a transação autenticada deve entrar no histórico antes da confirmação do cliente?
 5. **Optuna empatou.** Mantenho o Champion com Optuna (versionado) ou volto ao XGBoost base, por simplicidade?
 6. **Estresse C4:** sem `profile_history_count` e `time_since_last`, AP 0,951. Confirma que o histórico curto não é o motor principal, apesar do segmento "frio" ser só fraude?
+7. **O que falta em produto ou negócio:** pela sua leitura, o que ainda falta?
 8. **Vídeo:** feito para o Douglas entender o projeto, com cerca de 4 min 15 s e a voz clonada dele. Ele quer saber se o roteiro cobre o que um entrevistador vai perguntar.
